@@ -8,6 +8,7 @@
 3、项目中使用私有api
 
 4、采用NSBundle获取私有框架的framework模型
+
     NSBundle *a = [NSBundle bundleWithPath:@"System/Library/PrivateFrameworks/FMCore.framework"];
     if([a load]){
         NSLog(@"我加载好了");
