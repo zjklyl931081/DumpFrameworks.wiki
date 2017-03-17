@@ -38,3 +38,50 @@
     }
 
 参考git:https://github.com/zjklyl931081/iOS-Runtime-Headers
+
+
+
+
+
+-------------------------------------------------------------------
+就知道有些事情没那么简单
+
+2017-03-17 14:55:43.426094 IMEI[615:77245] libMobileGestalt MobileGestaltSupport.m:153: pid 615 (IMEI) does not have sandbox access for VasUgeSzVyHdB27g2XpN0g and IS NOT appropriately entitled
+2017-03-17 14:55:43.426131 IMEI[615:77245] libMobileGestalt MobileGestalt.c:549: no access to SerialNumber (see <rdar://problem/11744455>)
+2017-03-17 14:55:43.426145 IMEI[615:77245] appleIDClientIdentifier- (null)
+2017-03-17 14:55:43.426194 IMEI[615:77245] productVersion- 10.0.2
+2017-03-17 14:55:43.427100 IMEI[615:77245] libMobileGestalt MobileGestaltSupport.m:153: pid 615 (IMEI) does not have sandbox access for re6Zb+zwFKJNlkQTUeT+/w and IS NOT appropriately entitled
+2017-03-17 14:55:43.427127 IMEI[615:77245] libMobileGestalt MobileGestalt.c:549: no access to UniqueDeviceID (see <rdar://problem/11744455>)
+2017-03-17 14:55:43.427139 IMEI[615:77245] userAgentHeader- (null)
+2017-03-17 14:55:43.427830 IMEI[615:77245] libMobileGestalt MobileGestaltSupport.m:153: pid 615 (IMEI) does not have sandbox access for re6Zb+zwFKJNlkQTUeT+/w and IS NOT appropriately entitled
+2017-03-17 14:55:43.427855 IMEI[615:77245] libMobileGestalt MobileGestalt.c:549: no access to UniqueDeviceID (see <rdar://problem/11744455>)
+2017-03-17 14:55:43.428484 IMEI[615:77245] libMobileGestalt MobileGestaltSupport.m:153: pid 615 (IMEI) does not have sandbox access for VasUgeSzVyHdB27g2XpN0g and IS NOT appropriately entitled
+2017-03-17 14:55:43.428504 IMEI[615:77245] libMobileGestalt MobileGestalt.c:549: no access to SerialNumber (see <rdar://problem/11744455>)
+
+在真机就显示下面这些东西
+
+后来又继续找
+ NSBundle *privatePath = [NSBundle bundleWithPath:@"/System/Library/PrivateFrameworks/AppleAccount.framework"];
+    if([privatePath load]){
+        NSLog(@"我加载好了");
+        Class AADeviceInfo = NSClassFromString(@"AADeviceInfo");
+ 
+        NSLog(@"productVersion- %@", [AADeviceInfo valueForKey:@"productVersion"]);
+         NSLog(@"userAgentHeader- %@", [AADeviceInfo valueForKey:@"userAgentHeader"]);
+        // appleIDClientIdentifier- 57C61460-A28D-4715-B1A1-AE0D32E45A4D
+         NSLog(@"appleIDClientIdentifier- %@", [AADeviceInfo valueForKey:@"appleIDClientIdentifier"]);
+        NSLog(@"appleIDClientIdentifier- %@", [AADeviceInfo valueForKey:@"apnsToken"]);
+        NSLog(@"appleIDClientIdentifier- %@", [AADeviceInfo valueForKey:@"serialNumber"]);
+        NSLog(@"productVersion- %@", [AADeviceInfo valueForKey:@"osVersion"]);
+        NSLog(@"userAgentHeader- %@", [AADeviceInfo valueForKey:@"udid"]);
+        NSLog(@"appleIDClientIdentifier- %@", [AADeviceInfo valueForKey:@"infoDictionary"]);
+    }
+找了appleIDClientIdentifier 用上了
+
+
+
+
+
+
+
+
